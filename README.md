@@ -14,6 +14,7 @@ cmake --build build
 ```
 
 
-Run the executable with `--help` for the available options. Hardware compatibility depends on the meter's USB interface and has not been verified for all models.
+Run the executable with `--help` for the available options.
+
 
 
