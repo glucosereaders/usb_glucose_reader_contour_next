@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.22)
-project(read_data_from_contour_next_hid)
+project(usb_glucose_reader_contour_next)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -31,12 +31,12 @@ set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 FetchContent_MakeAvailable(hidapi argh)
 
 
-add_executable(read_data_from_contour_next_hid main.cpp
+add_executable(usb_glucose_reader_contour_next main.cpp
 )
 
-target_include_directories(read_data_from_contour_next_hid PRIVATE "${argh_INCLUDE_DIR}")
+target_include_directories(usb_glucose_reader_contour_next PRIVATE "${argh_INCLUDE_DIR}")
 
-target_link_libraries(read_data_from_contour_next_hid PRIVATE
+target_link_libraries(usb_glucose_reader_contour_next PRIVATE
         hidapi::hidapi
         argh
 )
