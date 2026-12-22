@@ -6,8 +6,16 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_CXX_EXTENSIONS OFF)
 
 
+set(BUILD_SHARED_LIBS OFF CACHE BOOL "" FORCE)
 
 include(FetchContent)
+set(LIBUSB_INSTALL_TARGETS OFF CACHE BOOL "" FORCE)
+set(LIBUSB_ENABLE_UDEV OFF CACHE BOOL "" FORCE)
+FetchContent_Declare(
+        hidapi
+        GIT_REPOSITORY https://github.com/libusb/hidapi.git
+        GIT_TAG        master
+)
 
 FetchContent_Declare(
         argh
@@ -19,8 +27,7 @@ FetchContent_Declare(
 set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 
-# Download and make the 'argh' target available
-FetchContent_MakeAvailable(argh)
+FetchContent_MakeAvailable(hidapi argh)
 
 
 add_executable(read_data_from_contour_next_hid main.cpp
@@ -29,16 +36,7 @@ add_executable(read_data_from_contour_next_hid main.cpp
 
 target_include_directories(read_data_from_contour_next_hid PRIVATE "${argh_INCLUDE_DIR}")
 
-# Link Win32 libraries
-# user32: Standard Windows User API
-# hid: Human Interface Device API
-# setupapi: Device setup and enumeration API
 target_link_libraries(read_data_from_contour_next_hid PRIVATE
-        user32
-        hid
-        setupapi
+        hidapi
         argh
 )
-
-# Encoding set to Unicode is standard for modern Windows Apps
-add_compile_definitions(UNICODE _UNICODE)
