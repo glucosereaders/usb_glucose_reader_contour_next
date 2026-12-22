@@ -1,6 +1,6 @@
-# usb_glucose_reader_contour_next_windows
+# usb_glucose_reader_contour_next
 
-Application to read glucose measurements from Ascensia Contour Next glucose meter for Windows 10/11 using USB
+Application to read glucose measurements from Ascensia Contour Next glucose meter for Windows 10/11 and Linux using USB
 
 ## Build
 
