@@ -17,6 +17,7 @@ FetchContent_Declare(
         GIT_TAG        master
 )
 
+set(CMAKE_POLICY_VERSION_MINIMUM 3.10)
 FetchContent_Declare(
         argh
         GIT_REPOSITORY https://github.com/adishavit/argh.git
@@ -31,7 +32,6 @@ FetchContent_MakeAvailable(hidapi argh)
 
 
 add_executable(read_data_from_contour_next_hid main.cpp
-        astm.h
 )
 
 target_include_directories(read_data_from_contour_next_hid PRIVATE "${argh_INCLUDE_DIR}")
