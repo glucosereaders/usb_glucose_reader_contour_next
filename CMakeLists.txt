@@ -24,15 +24,13 @@ FetchContent_Declare(
         GIT_TAG        master
 )
 
-# Disable argh's own tests and examples so they don't clutter your build
+# Disable argh's own tests and examples so they don't clutter build
 set(BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
 
 FetchContent_MakeAvailable(hidapi argh)
 
-
-add_executable(usb_glucose_reader_contour_next main.cpp
-)
+add_executable(usb_glucose_reader_contour_next main.cpp)
 
 target_include_directories(usb_glucose_reader_contour_next PRIVATE "${argh_INCLUDE_DIR}")
 
