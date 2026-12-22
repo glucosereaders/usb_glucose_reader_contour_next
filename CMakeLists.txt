@@ -37,6 +37,6 @@ add_executable(read_data_from_contour_next_hid main.cpp
 target_include_directories(read_data_from_contour_next_hid PRIVATE "${argh_INCLUDE_DIR}")
 
 target_link_libraries(read_data_from_contour_next_hid PRIVATE
-        hidapi
+        hidapi::hidapi
         argh
 )
